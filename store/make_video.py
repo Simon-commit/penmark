@@ -96,7 +96,7 @@ def film(page, name, seconds, on_frame=None):
 
 def encode(name, frames_dir, seconds, held=False):
     tmp = WORK / f'{name}.tmp.mp4'; fin = WORK / f'{name}.mp4'
-    fade = f'fade=in:st=0:d=0.4:color={BG},fade=out:st={seconds - 0.4:.2f}:d=0.4:color={BG}'
+    fade = f'fade=in:st=0:d=0.3:color={BG},fade=out:st={seconds - 0.3:.2f}:d=0.3:color={BG}'
     if held:
         src = ['-framerate', str(FPS), '-i', str(frames_dir / '0000.jpg')]
         vf = f'scale=1920:1080,format=yuv420p,loop=-1:1,trim=duration={seconds},{fade}'
@@ -122,18 +122,18 @@ def main():
         # 1. title
         pg.goto('https://docs.google.com/document/u/0/')
         setup(pg, 'See how any Google Doc was written.', 'Writing replay for teachers and students. Free.', center=True)
-        scenes.append(('1-title', *film(pg, '1-title', 1 / FPS), 3.2, True))
+        scenes.append(('1-title', *film(pg, '1-title', 1 / FPS), 3.5, True))
 
         # 2. replay the honest essay from the first keystroke
         open_panel(pg, 'DEMOhonest00000000000000000000001')
         setup(pg, 'Watch every edit, in order.', 'Replay any Google Doc you can edit, with long pauses skipped.')
         seek(pg, 0)
-        scenes.append(('2-replay', *film(pg, '2-replay', 9.0, lambda t: seek(pg, ease((t - 0.6) / 7.6))), None, False))
+        scenes.append(('2-replay', *film(pg, '2-replay', 6.0, lambda t: seek(pg, ease((t - 0.35) / 5.2))), None, False))
 
         # 3. pasted and reworded essay
         open_panel(pg, 'DEMOpasted00000000000000000000002')
         setup(pg, 'See what was pasted, and what was reworded.', 'Pasted text is marked in the draft. Each finding links to its moment in the replay.')
-        scenes.append(('3-pastes', *film(pg, '3-pastes', 7.5, lambda t: seek(pg, 0.15 + 0.85 * ease((t - 0.5) / 5.5))), None, False))
+        scenes.append(('3-pastes', *film(pg, '3-pastes', 5.2, lambda t: seek(pg, 0.15 + 0.85 * ease((t - 0.35) / 4.3))), None, False))
 
         # 4. a whole class
         pg.goto('https://docs.google.com/document/u/0/#penmark-batch=' + ','.join(A.CLASS)); pg.evaluate(A.SCRIPTS)
@@ -141,20 +141,20 @@ def main():
         setup(pg, 'Check a whole class in one click.', 'Every document from a Google Classroom assignment, sorted with the most unusual first.')
         A.sr(pg, 'const t = sr.querySelector("table"); if (t) t.scrollIntoView({block: "start"}); const sc = t && t.closest("[class]"); ')
         time.sleep(0.3)
-        scenes.append(('4-class', *film(pg, '4-class', 1 / FPS), 4.6, True))
+        scenes.append(('4-class', *film(pg, '4-class', 1 / FPS), 2.6, True))
 
         # 5. proof of authorship
         pg.goto('https://docs.google.com/document/u/0/')
         setup(pg, 'Students can prove they wrote it.', 'A one-page proof of authorship, with the writing timeline and every finding.')
         still(pg, cert, narrow=True); settle(pg)
-        scenes.append(('5-proof', *film(pg, '5-proof', 1 / FPS), 4.2, True))
+        scenes.append(('5-proof', *film(pg, '5-proof', 1 / FPS), 2.8, True))
 
         # 6. end card
         pg.goto('https://docs.google.com/document/u/0/')
         setup(pg, 'Penmark', 'Free. No account. Nothing leaves your browser.', center=True)
         pg.evaluate('() => { const T = window.__pmTT || (window.__pmTT = window.trustedTypes ? trustedTypes.createPolicy("pm-video", {createHTML: x => x}) : {createHTML: x => x}); const f = document.getElementById("pm-frame"); f.querySelector(".top").style.display = "none"; f.querySelector("h1").insertAdjacentHTML("afterbegin", T.createHTML(`<img src="${document.querySelector("#pm-frame .mark img").src}" style="width:64px;height:64px;display:block;margin:0 auto 22px">`)); f.querySelector(".cap > div").insertAdjacentHTML("beforeend", T.createHTML("<p style=\\"margin-top:28px;font-size:16px;color:#9b9ba3\\">Writing Replay &amp; Revision History for Google Docs &middot; Chrome Web Store</p>")) }')
         settle(pg)
-        scenes.append(('6-end', *film(pg, '6-end', 1 / FPS), 4.0, True))
+        scenes.append(('6-end', *film(pg, '6-end', 1 / FPS), 5.4, True))
         b.close()
 
     if PREVIEW: return
@@ -165,6 +165,11 @@ def main():
     lst.write_text(''.join(f"file '{f}'\n" for f in files))
     tmp = WORK / 'promo.tmp.mp4'
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', str(lst), '-c', 'copy', '-movflags', '+faststart', str(tmp)], check=True)
+    vo = WORK / 'vo.mp3'
+    if vo.exists():  # voiceover, starting 0.4 s in
+        silent = WORK / 'promo-silent.mp4'; tmp.rename(silent)
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(silent), '-i', str(vo), '-map', '0:v', '-map', '1:a',
+                        '-af', 'adelay=400:all=1,apad', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', str(tmp)], check=True)
     tmp.rename(OUT)
     print(OUT)
 
