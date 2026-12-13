@@ -1,11 +1,11 @@
 {
   "appName": {
-    "message": "Penmark: reproducir la escritura en Google Docs"
+    "message": "Penmark: replay de escritura e historial de versiones en Google Docs"
   },
   "appShortName": {
     "message": "Penmark"
   },
   "appDesc": {
-    "message": "Mira cómo se escribió un documento de Google Docs. Detecta texto pegado y reescrito, revisa toda la clase y demuestra la autoría."
+    "message": "Reproduce cómo se escribió un Google Docs. Ve texto pegado y reescrito, revisa toda la clase y demuestra la autoría. Gratis."
   }
 }

@@ -227,6 +227,34 @@ with sync_playwright() as p:
     page4.wait_for_function('() => { const r = document.getElementById("penmark-root"); return r && r.shadowRoot.getElementById("doc") }', timeout=10000)
     f4 = page4.evaluate('[...document.getElementById("penmark-root").shadowRoot.querySelectorAll(".flag b")].map(b => b.textContent)')
     check('honest demo essay shows "Nothing unusual"', f4 == ['Nothing unusual'], f4)
+    # review request: hidden for the first two openings, shown on the third, snoozed by "Not now"
+    FAKE_CHROME = '''window.chrome = window.chrome || {}; (() => { const store = {};
+      window.__pmStore = store;
+      window.chrome.runtime = { id: 'penmarkextensionidforteststhirty' };
+      window.chrome.storage = { local: {
+        get: async keys => Object.fromEntries(keys.filter(k => k in store).map(k => [k, store[k]])),
+        set: async o => { Object.assign(store, o); } } }; })();'''
+    pr = ctx.new_page()
+    pr.on('pageerror', lambda e: errors.append(str(e)))
+    pr.goto('https://docs.google.com/document/d/LIVEdoc00000000000000000000000003/edit')
+    pr.evaluate(FAKE_CHROME); pr.evaluate(DOC_SCRIPTS)
+    seen = []
+    for i in range(3):
+        pr.keyboard.press('Alt+Shift+R')
+        pr.wait_for_function('() => { const r = document.getElementById("penmark-root"); return r && r.shadowRoot.getElementById("doc") }', timeout=10000)
+        pr.wait_for_timeout(200)
+        seen.append(pr.evaluate('!document.getElementById("penmark-root").shadowRoot.getElementById("ask").hidden'))
+        if i < 2: pr.keyboard.press('Escape'); pr.wait_for_timeout(100)
+    check('review request appears only on the third opening', seen == [False, False, True], seen)
+    href = pr.evaluate('document.getElementById("penmark-root").shadowRoot.getElementById("askGo").href')
+    check('review link points at this extension\'s store reviews', href == 'https://chromewebstore.google.com/detail/penmarkextensionidforteststhirty/reviews', href)
+    pr.evaluate('document.getElementById("penmark-root").shadowRoot.getElementById("askLater").click()')
+    pr.wait_for_timeout(100)
+    st = pr.evaluate('({ hidden: document.getElementById("penmark-root").shadowRoot.getElementById("ask").hidden, store: window.__pmStore })')
+    check('"Not now" hides it and snoozes for 10 openings', st['hidden'] and st['store'].get('pmAskAt') == 13, st)
+    pr.screenshot(path=str(OUT / '9-review-request.png'))
+    pr.close()
+
     # tables must stay readable in dark mode even on quirks-mode pages (no doctype)
     dk = browser.new_context(color_scheme='dark', viewport={'width': 1200, 'height': 800})
     dk.route('https://docs.google.com/**', handle)

@@ -1,0 +1,34 @@
+Penmark rejoue la rédaction d'un Google Doc, modification par modification. Les enseignants s'en servent pour comprendre comment un élève a écrit. Les élèves s'en servent pour montrer que leur travail est bien le leur.
+
+Google Docs conserve l'historique des versions complet de chaque document. Penmark lit cet historique dans votre navigateur et en fait un replay de l'écriture, avec le texte collé signalé et les moments à examiner de plus près. Rien n'est envoyé, aucun compte, aucune limite de documents.
+
+REGARDEZ L'ÉCRITURE
+• Rejouez tout document que vous pouvez modifier, de la première frappe à la version finale
+• Les longues pauses sont raccourcies : une semaine d'écriture se revoit en quelques minutes
+• Allez n'importe où sur la frise d'activité ou avancez modification par modification
+
+VOYEZ CE QUI A ÉTÉ COLLÉ
+• Le texte collé depuis l'extérieur est souligné dans la version finale
+• Quand chaque collage a eu lieu, par qui, et ce qu'il en reste
+• Repérez le texte collé puis reformulé, une façon courante de masquer un texte copié ou écrit par une IA
+• Annuler, copier dans le document et taper vite ne comptent pas comme des collages
+
+COMPRENEZ LE PROCESSUS
+• Temps d'écriture actif, sessions, vitesse de frappe et part de révision
+• Des signaux comme les grands collages, un long texte tapé d'un trait sans correction ou un rythme anormalement régulier
+• Chaque signal renvoie à son moment dans le replay
+
+VÉRIFIEZ TOUTE UNE CLASSE
+• Sur un devoir Google Classroom, vérifiez le document de chaque élève en un clic
+• Ou collez une liste de liens Google Docs
+• Les résultats les plus inhabituels s'affichent en premier, export CSV possible
+
+PROUVEZ QUE VOUS L'AVEZ ÉCRIT
+• Les élèves peuvent télécharger une attestation d'autorat d'une page avec la chronologie de leur écriture
+
+Penmark est une alternative gratuite aux outils payants comme Draftback et Revision History, sans compte ni limite de documents. Ce n'est pas un détecteur d'IA : il montre comment le texte est arrivé dans le document. Considérez chaque signal comme une raison de regarder de plus près, jamais comme une preuve à lui seul.
+
+Gratuit et open source (MIT) : github.com/Simon-commit/penmark
+Guides et politique de confidentialité : dyrt.io/penmark
+
+Penmark n'est ni affilié à Google ni approuvé par Google. Google Docs et Google Classroom sont des marques de Google LLC.

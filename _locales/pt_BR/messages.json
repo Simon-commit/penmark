@@ -1,11 +1,11 @@
 {
   "appName": {
-    "message": "Penmark: replay da escrita no Google Docs"
+    "message": "Penmark: replay da escrita e histórico de versões do Google Docs"
   },
   "appShortName": {
     "message": "Penmark"
   },
   "appDesc": {
-    "message": "Veja como um documento do Google Docs foi escrito. Encontre texto colado e reescrito, verifique a turma toda e comprove a autoria."
+    "message": "Veja como um documento do Google Docs foi escrito. Encontre texto colado e reescrito, verifique a turma e comprove a autoria."
   }
 }

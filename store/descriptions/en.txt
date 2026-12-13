@@ -1,0 +1,34 @@
+Penmark replays how a Google Doc was written, edit by edit. Teachers use it to understand a student's writing process. Students use it to show that their work is their own.
+
+Google Docs keeps the full version history of every document. Penmark reads that revision history in your browser and turns it into a writing replay you can watch, with pasted text marked and the moments that need a closer look pointed out. Nothing is uploaded, there is no account, and there is no limit on documents.
+
+WATCH THE WRITING
+• Replay any Google Doc you can edit, from the first keystroke to the final draft
+• Long pauses are shortened, so a week of writing plays back in minutes
+• Jump anywhere on the activity timeline, or step through one edit at a time
+
+SEE WHAT WAS PASTED
+• Text pasted from outside the document is underlined in the final draft
+• See when each paste happened, who made it and how much of it survived
+• Spot pastes that were reworded afterwards, a common way to disguise copied or AI-written text
+• Undo, copying within the document and fast typing are not counted as pastes
+
+UNDERSTAND THE PROCESS
+• Active writing time, sessions, typing speed and how much was revised
+• Findings such as large pastes, long texts typed start to finish with no corrections, or an unusually even rhythm that can point to an auto-typer
+• Every finding links to its moment in the replay
+
+CHECK A WHOLE CLASS
+• On a Google Classroom assignment, check every student's document in one click
+• Or paste a list of Google Docs links from anywhere
+• Results are sorted with the most unusual first, and export to CSV
+
+PROVE YOU WROTE IT
+• Students can download a one-page proof of authorship with their writing timeline, every finding and a fingerprint of the final text
+
+Penmark is a free alternative to paid tools such as Draftback and Revision History, with no account and no document limit. It is not an AI detector: it shows how text got into the document, which is evidence you can discuss with a student. Treat every finding as a reason to look closer, never as proof on its own.
+
+Free and open source under the MIT licence: github.com/Simon-commit/penmark
+Guides and privacy policy: dyrt.io/penmark
+
+Penmark is not affiliated with or endorsed by Google. Google Docs and Google Classroom are trademarks of Google LLC.

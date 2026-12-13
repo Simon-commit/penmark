@@ -1,0 +1,34 @@
+Penmark afspiller, hvordan et Google Docs-dokument blev skrevet, ændring for ændring. Lærere bruger det til at forstå en elevs skriveproces. Elever bruger det til at vise, at opgaven er deres egen.
+
+Google Docs gemmer den fulde versionshistorik for hvert dokument. Penmark læser historikken i din browser og laver den om til en afspilning af skrivningen, hvor indsat tekst er markeret, og de steder, der fortjener et nærmere kig, er fremhævet. Intet uploades, ingen konto og ingen grænse for antal dokumenter.
+
+SE SKRIVNINGEN
+• Afspil ethvert dokument, du kan redigere, fra første tastetryk til den endelige version
+• Lange pauser forkortes, så en uges skrivning kan ses på få minutter
+• Spring til et vilkårligt sted på tidslinjen, eller gå frem én ændring ad gangen
+
+SE, HVAD DER BLEV INDSAT
+• Tekst indsat udefra er understreget i den endelige version
+• Hvornår hver indsættelse skete, hvem der lavede den, og hvor meget der er tilbage
+• Find tekst, der blev indsat og derefter omskrevet, en almindelig måde at skjule kopieret eller AI-skrevet tekst på
+• Fortryd, kopiering inden for dokumentet og hurtig skrivning tæller ikke som indsættelser
+
+FORSTÅ PROCESSEN
+• Aktiv skrivetid, sessioner, skrivehastighed og hvor meget der blev rettet
+• Fund som store indsættelser, lange tekster skrevet i ét stræk uden rettelser eller en usædvanligt jævn rytme
+• Hvert fund linker til sit øjeblik i afspilningen
+
+TJEK EN HEL KLASSE
+• På en Google Classroom-opgave kan du tjekke alle elevers dokumenter med ét klik
+• Eller indsæt en liste med Google Docs-links
+• De mest usædvanlige resultater vises først og kan eksporteres til CSV
+
+BEVIS, AT DU SKREV DET
+• Elever kan downloade et forfatterskabsbevis på én side med tidslinjen for deres skrivning
+
+Penmark er et gratis alternativ til betalte værktøjer som Draftback og Revision History, uden konto og uden dokumentgrænse. Det er ikke en AI-detektor: Det viser, hvordan teksten kom ind i dokumentet. Se hvert fund som en grund til at kigge nærmere, aldrig som et bevis i sig selv.
+
+Gratis og open source (MIT): github.com/Simon-commit/penmark
+Guides og privatlivspolitik: dyrt.io/penmark
+
+Penmark er ikke tilknyttet eller godkendt af Google. Google Docs og Google Classroom er varemærker tilhørende Google LLC.

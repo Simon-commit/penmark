@@ -1,0 +1,34 @@
+Penmark reproduce cómo se escribió un documento de Google Docs, edición por edición. Los profesores lo usan para entender el proceso de escritura de un alumno. Los alumnos lo usan para demostrar que su trabajo es suyo.
+
+Google Docs guarda el historial de versiones completo de cada documento. Penmark lee ese historial en tu navegador y lo convierte en un replay de la escritura, con el texto pegado marcado y los momentos que merecen una mirada más atenta. No se sube nada, no hay cuenta y no hay límite de documentos.
+
+MIRA LA ESCRITURA
+• Reproduce cualquier documento que puedas editar, desde la primera tecla hasta la versión final
+• Las pausas largas se acortan: una semana de trabajo se ve en minutos
+• Salta a cualquier punto de la línea de actividad o avanza edición por edición
+
+VE QUÉ SE PEGÓ
+• El texto pegado desde fuera del documento aparece subrayado en la versión final
+• Cuándo se pegó cada fragmento, quién lo hizo y cuánto sigue en el texto
+• Detecta texto pegado y luego reescrito, una forma habitual de disimular texto copiado o escrito por IA
+• Deshacer, copiar dentro del documento y escribir rápido no cuentan como pegar
+
+ENTIENDE EL PROCESO
+• Tiempo de escritura activa, sesiones, velocidad y cuánto se revisó
+• Señales como pegados grandes, textos largos escritos de corrido sin correcciones o un ritmo inusualmente regular
+• Cada señal enlaza con su momento en el replay
+
+REVISA TODA LA CLASE
+• En una tarea de Google Classroom, revisa el documento de cada alumno con un clic
+• O pega una lista de enlaces de Google Docs
+• Los resultados más inusuales aparecen primero y se exportan a CSV
+
+DEMUESTRA QUE LO ESCRIBISTE TÚ
+• Los alumnos pueden descargar un certificado de autoría de una página con su cronología de escritura
+
+Penmark es una alternativa gratuita a herramientas de pago como Draftback y Revision History, sin cuenta y sin límite de documentos. No es un detector de IA: muestra cómo llegó el texto al documento. Trata cada señal como un motivo para mirar más de cerca, nunca como una prueba por sí sola.
+
+Gratis y de código abierto (MIT): github.com/Simon-commit/penmark
+Guías y política de privacidad: dyrt.io/penmark
+
+Penmark no está afiliado a Google ni cuenta con su respaldo. Google Docs y Google Classroom son marcas de Google LLC.

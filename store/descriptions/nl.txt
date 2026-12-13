@@ -1,0 +1,34 @@
+Penmark speelt af hoe een Google Doc is geschreven, wijziging voor wijziging. Docenten gebruiken het om het schrijfproces van een leerling te begrijpen. Leerlingen gebruiken het om te laten zien dat hun werk echt van hen is.
+
+Google Docs bewaart de volledige versiegeschiedenis van elk document. Penmark leest die geschiedenis in je browser en maakt er een replay van het schrijven van, met geplakte tekst gemarkeerd en de momenten die een nadere blik verdienen aangewezen. Er wordt niets geüpload, er is geen account en geen limiet op documenten.
+
+BEKIJK HET SCHRIJVEN
+• Speel elk document af dat je mag bewerken, van de eerste toetsaanslag tot de eindversie
+• Lange pauzes worden ingekort: een week schrijven zie je in een paar minuten
+• Spring naar elk punt op de tijdlijn of loop wijziging voor wijziging door
+
+ZIE WAT ER GEPLAKT IS
+• Tekst die van buiten het document is geplakt, is onderstreept in de eindversie
+• Wanneer elke plakactie plaatsvond, door wie, en hoeveel ervan over is
+• Herken tekst die is geplakt en daarna herschreven, een veelgebruikte manier om gekopieerde of AI-tekst te verbergen
+• Ongedaan maken, kopiëren binnen het document en snel typen tellen niet als plakken
+
+BEGRIJP HET PROCES
+• Actieve schrijftijd, sessies, typesnelheid en hoeveel er is herzien
+• Signalen zoals grote plakacties, lange teksten in één keer getypt zonder correcties of een opvallend gelijkmatig ritme
+• Elk signaal linkt naar het juiste moment in de replay
+
+CONTROLEER EEN HELE KLAS
+• Bij een Google Classroom-opdracht controleer je het document van elke leerling met één klik
+• Of plak een lijst met Google Docs-links
+• De meest opvallende resultaten staan bovenaan en zijn te exporteren naar CSV
+
+BEWIJS DAT JIJ HET SCHREEF
+• Leerlingen kunnen een auteurschapsbewijs van één pagina downloaden met de tijdlijn van hun schrijven
+
+Penmark is een gratis alternatief voor betaalde tools zoals Draftback en Revision History, zonder account en zonder documentlimiet. Het is geen AI-detector: het laat zien hoe de tekst in het document kwam. Zie elk signaal als reden om beter te kijken, nooit als bewijs op zich.
+
+Gratis en open source (MIT): github.com/Simon-commit/penmark
+Handleidingen en privacybeleid: dyrt.io/penmark
+
+Penmark is niet verbonden aan of goedgekeurd door Google. Google Docs en Google Classroom zijn handelsmerken van Google LLC.

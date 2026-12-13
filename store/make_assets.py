@@ -116,7 +116,10 @@ def b64(path):
 
 ICON = b64(ROOT / 'icons' / 'icon128.png')
 
-def screenshot_frame(headline, sub, shot, crop_top=0, shot_width=1120):
+def screenshot_frame(headline, sub, shot, crop_top=0, shot_width=1120, dark=False):
+    extra = '''body { background: #141416 !important; color: #ececee; } p { color: #9a9aa2 !important; }
+.shot { background: #141416 !important; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 24px 60px -20px rgba(0,0,0,.6) !important; }
+.mark img { box-shadow: 0 0 0 1px rgba(255,255,255,.14); }''' if dark else ''
     return f'''<html><head><style>{FRAME_CSS}
 body {{ width: 1280px; height: 800px; overflow: hidden; background: #fafaf9; position: relative; }}
 .copy {{ position: absolute; left: 80px; top: 64px; right: 80px; display: flex; justify-content: space-between; align-items: flex-end; }}
@@ -125,6 +128,7 @@ p {{ margin-top: 12px; font-size: 18px; line-height: 1.5; color: #6b6b73; max-wi
 .shot {{ position: absolute; left: 50%; transform: translateX(-50%); top: 236px; width: {shot_width}px; border-radius: 10px 10px 0 0; overflow: hidden;
   box-shadow: 0 0 0 1px rgba(0,0,0,.07), 0 24px 60px -20px rgba(0,0,0,.25); background: #fff; height: 600px; }}
 .shot img {{ width: 100%; display: block; margin-top: -{crop_top}px; }}
+{extra}
 </style></head><body>
 <div class="copy"><div><h1>{headline}</h1><p>{sub}</p></div><div class="mark"><img src="{ICON}">Penmark</div></div>
 <div class="shot"><img src="{b64(SHOTS / shot)}"></div></body></html>'''
@@ -137,9 +141,10 @@ def compose(p):
         ('2-pastes.png', 'See what was pasted, and what changed.', 'Pasted text is marked in red, with how much of it survived. Findings link straight to the moment in the replay.', 'pasted.png', 0, 1120),
         ('3-class.png', 'Check a whole class in one click.', 'Send every Google Doc from a Classroom assignment to Penmark and get them back sorted, most unusual first.', 'batch.png', 0, 1120),
         ('4-proof.png', 'Students can prove they wrote it.', 'A one-page proof of authorship with the writing timeline, honest findings and a fingerprint of the final text.', 'certificate.png', 0, 760),
+        ('5-private.png', 'Private by design. No account.', 'The revision history is read inside your browser. Nothing is uploaded, and there is no limit on documents. Light and dark mode.', 'pasted-dark.png', 0, 1120, True),
     ]
-    for name, h, s, shot, crop, w in frames:
-        pg.set_content(screenshot_frame(h, s, shot, crop, w)); time.sleep(0.2)
+    for name, h, s, shot, crop, w, *dk in frames:
+        pg.set_content(screenshot_frame(h, s, shot, crop, w, bool(dk and dk[0]))); time.sleep(0.2)
         pg.screenshot(path=str(OUT / name))
 
     # small promo tile 440x280
@@ -150,7 +155,7 @@ body {{ width: 440px; height: 280px; background: #18181b; color: #fff; padding: 
 h1 {{ font-size: 30px; line-height: 1.15; font-weight: 600; letter-spacing: -.025em; }}
 p {{ margin-top: 10px; font-size: 14px; color: #a1a1aa; }}
 </style></head><body><div class="mark"><img src="{ICON}">Penmark</div>
-<div><h1>Writing replay<br>for Google Docs</h1><p>Free Draftback alternative</p></div></body></html>''')
+<div><h1>Writing replay<br>for Google Docs</h1><p>Free. No account. Nothing uploaded.</p></div></body></html>''')
     time.sleep(0.2); pg.screenshot(path=str(OUT / 'promo-small-440x280.png'))
 
     # marquee 1400x560

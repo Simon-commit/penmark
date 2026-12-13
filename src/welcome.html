@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome to Penmark</title>
+<link rel="icon" href="../icons/icon32.png">
+<style>
+  :root {
+    --ink: #18181b; --ink2: #3f3f46; --muted: #6b6b73; --faint: #9b9ba3;
+    --line: #e7e7e4; --surface: #fafaf9; --paper: #ffffff; --hover: #f4f4f2;
+    --primary: #18181b; --primary-hover: #2c2c31; --on-primary: #ffffff;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #ececee; --ink2: #c9c9ce; --muted: #9a9aa2; --faint: #6e6e76;
+      --line: #2a2a2e; --surface: #1b1b1e; --paper: #141416; --hover: #222226;
+      --primary: #ececee; --primary-hover: #ffffff; --on-primary: #141416;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", system-ui, Roboto, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  .page { max-width: 1040px; margin: 0 auto; padding: 48px 40px 64px; }
+  .top { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+  .top img { width: 24px; height: 24px; border-radius: 5px; box-shadow: 0 0 0 1px rgba(255,255,255,0); }
+  @media (prefers-color-scheme: dark) { .top img { box-shadow: 0 0 0 1px rgba(255,255,255,.14); } }
+  h1 { margin: 56px 0 0; font-size: 40px; line-height: 1.1; font-weight: 600; letter-spacing: -.03em; }
+  .lede { margin: 12px 0 0; font-size: 18px; color: var(--muted); max-width: 560px; }
+  .steps { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+  .steps li { padding: 22px 24px 0 0; }
+  .steps li + li { padding-left: 24px; border-left: 1px solid var(--line); }
+  .n { font-size: 13px; color: var(--faint); font-variant-numeric: tabular-nums; }
+  .steps h2 { margin: 6px 0 0; font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+  .steps p { margin: 6px 0 0; color: var(--muted); font-size: 14.5px; }
+  kbd { font: inherit; font-size: 12px; color: var(--ink2); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--paper); }
+  .actions { display: flex; gap: 10px; margin-top: 32px; }
+  .btn { display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border-radius: 7px; font-size: 14px; font-weight: 500; text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--paper); }
+  .btn:hover { background: var(--hover); }
+  .btn.primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+  .btn.primary:hover { background: var(--primary-hover); }
+  .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  figure { margin: 48px 0 0; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px rgba(0,0,0,.07), 0 24px 60px -24px rgba(0,0,0,.3); }
+  figure img { display: block; width: 100%; height: auto; }
+  .notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 48px; border-top: 1px solid var(--line); }
+  .notes div { padding: 20px 24px 0 0; }
+  .notes div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+  .notes h3 { margin: 0; font-size: 14px; font-weight: 600; }
+  .notes p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+  footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; gap: 20px; font-size: 13px; color: var(--muted); }
+  footer a { color: inherit; text-decoration: none; } footer a:hover { color: var(--ink); }
+  footer span { flex: 1; }
+  @media (max-width: 760px) { .steps, .notes { grid-template-columns: 1fr; } .steps li + li, .notes div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); margin-top: 18px; } h1 { font-size: 32px; } }
+</style>
+</head>
+<body><div class="page">
+  <div class="top"><img src="../icons/icon48.png" alt="">Penmark</div>
+
+  <h1>Penmark is ready.</h1>
+  <p class="lede">See how any Google Doc was written, edit by edit. Here is how to start.</p>
+
+  <ol class="steps">
+    <li><span class="n">1</span><h2>Open a Google Doc</h2><p>Any document you can edit, including student work from Google Classroom. Older documents work too.</p></li>
+    <li><span class="n">2</span><h2>Choose Replay writing</h2><p>The button is in the bottom-right corner of the document. You can also press <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>R</kbd>.</p></li>
+    <li><span class="n">3</span><h2>Check a whole class</h2><p>On a Classroom assignment, choose <b>Check documents</b> to review every submission at once.</p></li>
+  </ol>
+
+  <div class="actions">
+    <a class="btn primary" href="https://docs.google.com/document/u/0/">Open Google Docs</a>
+    <a class="btn" href="https://dyrt.io/penmark/check-if-student-used-ai/">How to read the results</a>
+  </div>
+
+  <figure>
+    <picture>
+      <source srcset="assets/replay-dark.webp" media="(prefers-color-scheme: dark)">
+      <img src="assets/replay-light.webp" alt="Penmark replaying an essay, with statistics, findings, pastes and writing sessions beside it" width="1280" height="817">
+    </picture>
+  </figure>
+
+  <div class="notes">
+    <div><h3>Pin it for quick access</h3><p>Click the puzzle piece in Chrome's toolbar and pin Penmark. The popup can start a replay or a class check.</p></div>
+    <div><h3>For students</h3><p>Replay your own document and download a proof of authorship to send with your work.</p></div>
+    <div><h3>Private by design</h3><p>The edit history is read from Google Docs in your browser. Nothing is uploaded, and there is no account.</p></div>
+  </div>
+
+  <footer><span>Penmark by dyrt</span><a href="https://dyrt.io/penmark/">Website</a><a href="https://dyrt.io/penmark/privacy/">Privacy</a><a href="https://github.com/Simon-commit/penmark">Source</a></footer>
+</div></body>
+</html>

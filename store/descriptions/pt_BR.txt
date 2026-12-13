@@ -1,0 +1,34 @@
+O Penmark mostra como um documento do Google Docs foi escrito, edição por edição. Professores usam para entender o processo de escrita de um aluno. Alunos usam para mostrar que o trabalho é deles.
+
+O Google Docs guarda o histórico de versões completo de cada documento. O Penmark lê esse histórico no seu navegador e o transforma num replay da escrita, com o texto colado marcado e os momentos que merecem atenção apontados. Nada é enviado, não há conta e não há limite de documentos.
+
+ASSISTA À ESCRITA
+• Reproduza qualquer documento que você possa editar, da primeira tecla à versão final
+• Pausas longas são encurtadas: uma semana de escrita passa em minutos
+• Vá a qualquer ponto da linha de atividade ou avance uma edição por vez
+
+VEJA O QUE FOI COLADO
+• Texto colado de fora do documento aparece sublinhado na versão final
+• Quando cada trecho foi colado, por quem e quanto dele ficou
+• Encontre texto colado e depois reescrito, um jeito comum de disfarçar texto copiado ou escrito por IA
+• Desfazer, copiar dentro do documento e digitar rápido não contam como colar
+
+ENTENDA O PROCESSO
+• Tempo de escrita ativa, sessões, velocidade e quanto foi revisado
+• Sinais como colagens grandes, textos longos digitados de uma vez sem correções ou ritmo regular demais
+• Cada sinal leva ao momento certo no replay
+
+VERIFIQUE A TURMA INTEIRA
+• Numa atividade do Google Classroom, verifique o documento de cada aluno com um clique
+• Ou cole uma lista de links do Google Docs
+• Os resultados mais incomuns aparecem primeiro e podem ser exportados em CSV
+
+PROVE QUE VOCÊ ESCREVEU
+• Alunos podem baixar um comprovante de autoria de uma página com a linha do tempo da escrita
+
+O Penmark é uma alternativa gratuita a ferramentas pagas como Draftback e Revision History, sem conta e sem limite de documentos. Não é um detector de IA: mostra como o texto chegou ao documento. Trate cada sinal como motivo para olhar com mais atenção, nunca como prova sozinho.
+
+Gratuito e de código aberto (MIT): github.com/Simon-commit/penmark
+Guias e política de privacidade: dyrt.io/penmark
+
+O Penmark não é afiliado nem endossado pelo Google. Google Docs e Google Classroom são marcas da Google LLC.

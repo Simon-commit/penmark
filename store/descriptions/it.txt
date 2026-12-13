@@ -1,0 +1,34 @@
+Penmark riproduce come è stato scritto un documento Google Docs, modifica dopo modifica. Gli insegnanti lo usano per capire il processo di scrittura di uno studente. Gli studenti lo usano per dimostrare che il lavoro è loro.
+
+Google Docs conserva la cronologia delle versioni completa di ogni documento. Penmark legge questa cronologia nel tuo browser e la trasforma in un replay della scrittura, con il testo incollato evidenziato e i momenti da guardare con più attenzione segnalati. Non viene caricato nulla, nessun account e nessun limite di documenti.
+
+GUARDA LA SCRITTURA
+• Riproduci qualsiasi documento che puoi modificare, dal primo tasto alla versione finale
+• Le pause lunghe vengono accorciate: una settimana di scrittura si rivede in pochi minuti
+• Salta in qualsiasi punto della linea dell'attività o avanza una modifica alla volta
+
+VEDI COSA È STATO INCOLLATO
+• Il testo incollato dall'esterno è sottolineato nella versione finale
+• Quando è avvenuto ogni incolla, chi l'ha fatto e quanto ne è rimasto
+• Individua testo incollato e poi riformulato, un modo comune per nascondere testo copiato o scritto con l'IA
+• Annulla, copia all'interno del documento e digitazione veloce non contano come incolla
+
+CAPISCI IL PROCESSO
+• Tempo di scrittura attiva, sessioni, velocità di digitazione e quanto è stato rivisto
+• Segnali come incolla di grandi dimensioni, testi lunghi scritti di getto senza correzioni o un ritmo insolitamente regolare
+• Ogni segnale porta al momento giusto del replay
+
+CONTROLLA UNA CLASSE INTERA
+• In un compito di Google Classroom, controlla il documento di ogni studente con un clic
+• Oppure incolla un elenco di link a Google Docs
+• I risultati più insoliti compaiono per primi ed esportabili in CSV
+
+DIMOSTRA DI AVERLO SCRITTO TU
+• Gli studenti possono scaricare un attestato di paternità di una pagina con la cronologia della loro scrittura
+
+Penmark è un'alternativa gratuita a strumenti a pagamento come Draftback e Revision History, senza account e senza limiti di documenti. Non è un rilevatore di IA: mostra come il testo è arrivato nel documento. Considera ogni segnale un motivo per guardare meglio, mai una prova di per sé.
+
+Gratuito e open source (MIT): github.com/Simon-commit/penmark
+Guide e informativa sulla privacy: dyrt.io/penmark
+
+Penmark non è affiliato né approvato da Google. Google Docs e Google Classroom sono marchi di Google LLC.

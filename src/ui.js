@@ -176,6 +176,18 @@
   .hint { font-size: 12px; color: var(--faint); }
   kbd { font: inherit; font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; background: var(--paper); }
 
+  [hidden] { display: none !important; }
+
+  /* review request */
+  .ask { background: var(--paper); }
+  .ask p { margin: 0; font-size: 12.5px; color: var(--ink2); line-height: 1.5; }
+  .ask p b { color: var(--ink); font-weight: 600; }
+  .ask-actions { display: flex; gap: 6px; margin-top: 10px; }
+  a.btn-like { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 6px; font-size: 13px; font-weight: 500; text-decoration: none; border: 1px solid var(--line); color: var(--ink); }
+  a.btn-like.primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+  a.btn-like.primary:hover { background: var(--primary-hover); }
+  a.btn-like:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+
   /* loading / error */
   .small { width: 360px; height: auto; padding: 24px; }
   .small h3 { margin: 0; font-size: 14px; font-weight: 600; }
@@ -447,6 +459,10 @@ ${res.sessions.map(s => `<div class="row"><div class="row-top"><span>${fmtDate(s
       </header>
       <div class="body">
         <aside class="side">
+          <section class="block ask" id="ask" hidden>
+            <p><b>Finding Penmark useful?</b> A short review helps other teachers find it. It takes a minute.</p>
+            <div class="ask-actions"><a class="btn-like primary" id="askGo" target="_blank" rel="noopener">Leave a review</a><button class="ghost" id="askLater">Not now</button></div>
+          </section>
           <section class="block">${metricsHtml(res)}</section>
           <section class="block"><h2>Findings</h2>${flagsHtml(flags, true)}<p class="note caveat">${CAVEAT}</p></section>
           <section class="block"><h2>Pastes from outside <span class="count">${res.pastes.length}</span></h2>
@@ -611,12 +627,35 @@ ${res.sessions.map(s => `<div class="row"><div class="row-top"><span>${fmtDate(s
     };
     $('batch').onclick = () => openBatch(sr, opts.batchIds || []);
 
+    reviewPrompt(sr).catch(() => {});
+
     requestAnimationFrame(() => {
       draw(false);
       const preset = opts.batchIds || [];
       if (preset.length || opts.openBatch) openBatch(sr, preset, preset.length > 0);
     });
     return host;
+  }
+
+
+  // ---------- review request ----------
+  // Ratings decide where Penmark appears in the Chrome Web Store, so after a few
+  // successful uses it asks once, politely. Only counts are stored, on this device.
+  const ASK_FIRST = 3, ASK_AGAIN = 10;
+  async function reviewPrompt(sr) {
+    const c = root.chrome;
+    if (!c || !c.storage || !c.storage.local || !c.runtime || !c.runtime.id) return;
+    const st = await c.storage.local.get(['pmOpens', 'pmAskAt', 'pmReviewed']);
+    const opens = (st.pmOpens || 0) + 1;
+    await c.storage.local.set({ pmOpens: opens });
+    if (st.pmReviewed || opens < (st.pmAskAt || ASK_FIRST)) return;
+    const box = sr.getElementById('ask');
+    if (!box) return;
+    const go = sr.getElementById('askGo');
+    go.href = `https://chromewebstore.google.com/detail/${c.runtime.id}/reviews`;
+    box.hidden = false;
+    go.addEventListener('click', () => { c.storage.local.set({ pmReviewed: true }); box.hidden = true; });
+    sr.getElementById('askLater').addEventListener('click', () => { c.storage.local.set({ pmAskAt: opens + ASK_AGAIN }); box.hidden = true; });
   }
 
   // ---------- batch checker ----------

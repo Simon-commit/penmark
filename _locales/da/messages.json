@@ -1,11 +1,11 @@
 {
   "appName": {
-    "message": "Penmark: Afspil skriveprocessen i Google Docs"
+    "message": "Penmark: Afspil skriveprocessen og versionshistorik i Google Docs"
   },
   "appShortName": {
     "message": "Penmark"
   },
   "appDesc": {
-    "message": "Se hvordan et Google Docs-dokument blev skrevet. Find indsat og omskrevet tekst, tjek en hel klasse og dokumentér forfatterskab."
+    "message": "Se hvordan et Google Docs-dokument blev skrevet. Find indsat og omskrevet tekst, tjek en hel klasse, bevis forfatterskab. Gratis."
   }
 }
