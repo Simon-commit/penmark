@@ -5,3 +5,5 @@ __pycache__/
 .DS_Store
 node_modules/
 store/penmark-*.zip
+store/video-work/
+store/*.mp4
