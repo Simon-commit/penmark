@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Penmark: Writing Replay for Google Docs"
+  },
+  "appShortName": {
+    "message": "Penmark"
+  },
+  "appDesc": {
+    "message": "Replay how a Google Doc was written. See pasted and reworded text, check a whole class and prove authorship. Free and private."
+  }
+}

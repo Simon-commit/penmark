@@ -1,0 +1,6 @@
+test/e2e/out/
+store/shots/
+__pycache__/
+*.zip
+.DS_Store
+node_modules/

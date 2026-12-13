@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  body { width: 300px; margin: 0; font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", system-ui, Roboto, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; color: #18181b; background: #fff; color-scheme: light dark; }
+  header { display: flex; align-items: center; gap: 10px; padding: 16px 18px 14px; border-bottom: 1px solid #e7e7e4; }
+  header img { width: 20px; height: 20px; display: block; }
+  header b { font-size: 14px; font-weight: 600; letter-spacing: -.01em; }
+  main { padding: 16px 18px; }
+  p { margin: 0; color: #6b6b73; }
+  .actions { display: grid; gap: 8px; margin-top: 14px; }
+  button { font: inherit; font-weight: 500; height: 32px; border-radius: 6px; cursor: pointer; border: 1px solid #e7e7e4; background: #fff; color: #18181b; }
+  button:hover { background: #f4f4f2; }
+  button.primary { background: #18181b; border-color: #18181b; color: #fff; }
+  button.primary:hover { background: #2c2c31; }
+  button:focus-visible { outline: 2px solid #18181b; outline-offset: 1px; }
+  ol { margin: 14px 0 0; padding: 0; list-style: none; counter-reset: s; }
+  li { counter-increment: s; display: grid; grid-template-columns: 18px 1fr; gap: 8px; padding: 8px 0; border-top: 1px solid #f0f0ee; color: #3f3f46; }
+  li:first-child { border-top: 0; padding-top: 0; }
+  li::before { content: counter(s); color: #9b9ba3; font-variant-numeric: tabular-nums; }
+  kbd { font: inherit; font-size: 11px; color: #6b6b73; border: 1px solid #e7e7e4; border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; }
+  footer { padding: 12px 18px 14px; border-top: 1px solid #e7e7e4; font-size: 12px; color: #9b9ba3; }
+  .hidden { display: none; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #141416; color: #ececee; color-scheme: dark; }
+    header, footer { border-color: #2a2a2e; }
+    p, kbd { color: #9a9aa2; }
+    li { color: #c9c9ce; border-color: #232327; }
+    li::before, footer { color: #6e6e76; }
+    kbd { border-color: #2a2a2e; }
+    button { background: #141416; border-color: #2a2a2e; color: #ececee; }
+    button:hover { background: #222226; }
+    button.primary { background: #ececee; border-color: #ececee; color: #141416; }
+    button.primary:hover { background: #fff; }
+    button:focus-visible { outline-color: #ececee; }
+  }
+</style>
+</head>
+<body>
+  <header><img src="../icons/icon48.png" alt=""><b>Penmark</b></header>
+  <main>
+    <p>See how a Google Doc was written.</p>
+    <div id="ondoc" class="actions hidden">
+      <button id="replay" class="primary">Replay this document</button>
+      <button id="batch">Check several documents</button>
+    </div>
+    <ol id="offdoc">
+      <li><span>Open a Google Doc you can edit.</span></li>
+      <li><span>Choose <b>Replay writing</b> in the bottom-right corner, or press <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>R</kbd>.</span></li>
+      <li><span>On a Google Classroom assignment, choose <b>Check documents</b> to review every submission.</span></li>
+    </ol>
+  </main>
+  <footer>Free and open source. Edit histories are read in your browser and never uploaded.</footer>
+  <script src="popup.js"></script>
+</body>
+</html>
