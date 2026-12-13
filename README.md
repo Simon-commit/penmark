@@ -2,7 +2,7 @@
 
 **See how any Google Doc was written.** Penmark is a free, open-source Chrome extension that replays a Google Doc edit by edit, marks pasted and reworded text, checks a whole class at once, and lets students prove they wrote their work. The edit history is read in your browser and never sent anywhere else.
 
-[Website](https://dyrt.io/penmark/) · [Download](https://github.com/Simon-commit/penmark/releases/latest) · [Privacy](https://dyrt.io/penmark/privacy/)
+[Website](https://dyrt.io/penmark/) · [Download](https://github.com/Simon-commit/penmark/archive/refs/heads/main.zip) · [Privacy](https://dyrt.io/penmark/privacy/)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/replay-dark.png">
@@ -28,8 +28,8 @@
 
 Penmark is not on the Chrome Web Store yet.
 
-1. Download `penmark-<version>.zip` from the [latest release](https://github.com/Simon-commit/penmark/releases/latest) and unzip it.
-2. Open `chrome://extensions`, turn on **Developer mode** and choose **Load unpacked**. Select the unzipped folder.
+1. [Download the latest version](https://github.com/Simon-commit/penmark/archive/refs/heads/main.zip) (or a tagged version from [Releases](https://github.com/Simon-commit/penmark/releases)) and unzip it.
+2. Open `chrome://extensions`, turn on **Developer mode** and choose **Load unpacked**. Select the unzipped `penmark-main` folder, the one that contains `manifest.json`.
 3. Open a Google Doc you can edit and choose **Replay writing** in the bottom-right corner, or press `Alt+Shift+R`.
 
 ## How it works
